@@ -1,20 +1,15 @@
 import {useState} from 'react';
 
-function CommentForm({onAddComment}){
-    const[name, setName]= useState('');
-    const[comment, setComment]= useState('');
-        function handleSubmit(event){
-            event.preventDefault();
-            onAddComment({author: name, text: comment});
-            setName('');
-            setComment('');
-        }
+function CommentForm({onAddComment, username}){
+    const [comment, setComment] = useState('');
+    function handleComment(event) {
+        event.preventDefault();
+        onAddComment({author: username, text: comment});
+        setComment('');
+    }
         return(
-            <form onSubmit={handleSubmit}>
-                <label>
-                    Name 
-                    <input type="text" value={name} onChange={(event) => setName(event.target.value)} required />
-                </label>
+            <form onSubmit={handleComment}>
+                <p>Commenting as {username}</p>
                 <label>
                     Comment 
                     <textarea value={comment} onChange={(event)=> setComment(event.target.value)} required />

@@ -1,7 +1,11 @@
 import {useEffect, useState} from 'react';
 import CommentForm from './CommentForm';
+import {Link, useLocation} from 'react-router';
+import {useLogin} from '../context/LoginContext.jsx';
 
 function Comments({postId}) {
+    const location = useLocation();
+    const {user} =useLogin();
     const[commentList, setCommentList]=useState([]);
     function addComment(newComment){
         fetch(`https://jsonplaceholder.typicode.com/posts/${postId}/comments`, {
@@ -41,7 +45,13 @@ function Comments({postId}) {
                     </li>
                 ))}
             </ul>
-            <CommentForm onAddComment={addComment} />
+            {user ? (
+                <CommentForm onAddComment={addComment} username={user} />
+            ) : (
+                <p>
+                    <Link to="/login" state={{from:location.pathname}}>Log in</Link> to leave a comment.
+                </p>
+            )}
             
         </section>
     );
