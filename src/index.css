@@ -165,3 +165,8 @@ input, textarea{
 .home-page a:hover {
   background-color: #68b6e5;
 }
+
+nav a:first-child {
+  font-size: 1.15rem;
+  font-weight: bold;
+}
